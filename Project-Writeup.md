@@ -14,9 +14,9 @@ This project is a computer vision solution for detecting the game state of a phy
 ### Setup
 At the start of this project, we knew that standardizing a setup would be crucial in order to replicate results. We tinkered with the setup throughout the project until we came to one that we felt was helpful and possible to set up repeatedly with little variation. Our setup began as an old webcam attached to a ruler with rubber hair ties and "mounted" above the Catan board by stacking up a pile of books and holding the ruler down by stacking more books on top of it. As scientific as that was, we decided this setup could be improved. We were fortunate to get a webcam on a tripod partway through the project, which allowed us to repeat the setup with much more precision.
 
-During the project, we realized the need for standardized lighting. Because we didn't have access to nice lighting to set up on tripods near the board, we decided our best method would be to block light as much as possible. We spent much of our time on this project working in the Arch lab at GVSU and found that setting up the board and camera beneath the tables in the lab provided us with no glare, enough light, and fairly consistent color repeatability. 
+During the project, we realized the need for standardized lighting. Because we didn't have access to nice lighting to set up on tripods near the board, we decided our best method would be to block light as much as possible. We spent much of our time on this project working in the Arch lab at GVSU and found that setting up the board and camera beneath the tables in the lab provided us with a well-lit board, no glare, and a consistent amount of lighting that allowed us to repeat the setup from one work session to another.
 
-![SetUp](/Users/bekah/Downloads/IMG_5409.JPG)
+![SetUp](https://github.com/mikeStr8s/CV-Settlers/blob/master/writeup_images/catan_setup.JPG?raw=true)
 
 ### 
 
