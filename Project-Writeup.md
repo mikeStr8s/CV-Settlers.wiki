@@ -21,7 +21,7 @@ The final notable part of our set up was the board itself. We found that edge de
 ![Setup](https://github.com/mikeStr8s/CV-Settlers/blob/master/writeup_images/catan_setup.JPG?raw=true)
 
 ### Canny Edge Detection
-TALK TO MICHAEL
+This was our first dive into OpenCV and trying various computer vision techniques. We used this as a launching pad to get a start on the project and to explore initial ideas. While this was a great place to start because it got us to start thinking about our project more deeply, we quickly realized that this technique wasn't suitable for our project. The edge detection was often unpredictable with the video feed (especially since we were working through growing pains with our setup at this point) so after some playing around, we decided this wasn't a good option and moved on to some other ideas that we had. 
 
 ### Hough Circles
 After we had exhausted ideas for this initial attempt at canny edge detection, we decided to take a different tactic. During our edge detection experiments, we noticed that the numbered tiles sitting in the center of the resource tiles were very well-defined, as seen in the figure below. 
@@ -48,14 +48,23 @@ With several failed attempts in the books, we decide to move on to our next poss
 
 ![Contours](https://github.com/mikeStr8s/CV-Settlers/blob/master/writeup_images/contour.png?raw=true)
 
-With a proof of concept on contour detection working successfully, we decided to move forward with this method and try it out on the board.
+With a proof of concept on contour detection working successfully, we decided to move forward with this method and try it out on the actual Catan board.
 
 ## Final Implementation
+Our final implementation assumes that the board is laid out as described in the _Setup_ section above. This setup will look like the image below in the camera's field of view. 
 
-To begin, the program requires the board to be setup in a specific way. For the best outcome everything should be done on top of a dark, matte surface, preferably entirely black (We used black felt). The resource tiles require a small gap between them, a minimum of about 2 millimeters. There must be an even amount of light shining on each of the tiles, to remove variance in hue due to shadows, and the light must be soft to avoid any glare coming off the tile. The camera’s field of view should contain only the tiles and the matte background. With the ideal setup it will look like the following: ![Picture of Board Without Settlements](https://raw.githubusercontent.com/mikeStr8s/CV-Settlers/master/Board_no_settlements.jpg)
-The program starts by identifying the resource tiles based on their high contrast to the background. The video stream is converted to grayscale and then a binary threshold is created from that grayscale video(include side by side of color, gray, and threshold). This is done using OpenCV’s “cvtColor”, “threshold”, and “findContours” functions.
-Once the contours have been found the program finds the mean rgb values from the areas inside the tile contours. All of the averages are compared to a list of known colors to find the minimum euclidean distance. Once the minimum distance is found, the tile is then associated with a resource belonging to the closest known color.
-When the game tiles have been found and associated with a resource, the players may now place the settlements on the board. The settlements have been placed on small, distinctly shaped marker tiles, in order to allow us to find them more easily. The new settlement tokens look like this: ![Picture of Settlement](https://raw.githubusercontent.com/mikeStr8s/CV-Settlers/master/Settlement.jpg)
-Once the settlements are placed at the intersection of three resource tiles the board state will look like this: ![Picture of Board Without Settlements](https://raw.githubusercontent.com/mikeStr8s/CV-Settlers/master/Board_with_settlements.jpg)
-The program uses the same contour detection algorithm we used to find the resource tiles only with a threshold made from a identifying a range of blue in the HSV colorspace. To find the color of the settlements we use the same process we did on the resource tiles (find the average coloring, calculating the minimum euclidean distance, associating known colors with these calculated values) and associate each settlement token with a player color.
+![Picture of Board Without Settlements](https://raw.githubusercontent.com/mikeStr8s/CV-Settlers/master/Board_no_settlements.jpg)
 
+The program starts by identifying the resource tiles based on their high contrast to the background. The video stream is converted to grayscale, then a binary threshold is created from that grayscale video. This is done using OpenCV’s `cvtColor`, `threshold`, and `findContours` functions. Once the contours have been found the program finds the mean RGB values from the areas inside the tile contours. For each averaged color found, we compare that color to a list of known colors, which are associated with resources. We use Euclidian distance to measure the distance between the colors to classify our averaged color with a known color and, in turn, classify the averaged color to its resource.
+
+When the game tiles have been found and associated with a resource, the players may now place the settlements on the board. The settlements have been placed on small, distinctly shaped marker tiles, in order to allow us to find them more easily. The new settlement tokens can ben seen in the picture below. 
+
+![Picture of Settlement](https://raw.githubusercontent.com/mikeStr8s/CV-Settlers/master/Settlement.jpg)
+
+
+Once the settlements are placed at the intersection of three resource tiles the board state will appear as below. The program then uses the same contour detection algorithm we used to find the resource tiles only with a threshold made from a identifying a range of blue in the HSV colorspace. To find the color of the settlements we use the same process we did on the resource tiles (find the average coloring, calculating Euclidean distance, associating known colors with these calculated values) and associate each settlement token with a player color.
+
+![Picture of Board Without Settlements](https://raw.githubusercontent.com/mikeStr8s/CV-Settlers/master/Board_with_settlements.jpg)
+
+## Conclusion
+Over the course of this project, we learned a significant amount about computer vision, OpenCV, and video manipulation. We had hoped at the outset of this project that we would be able to count points on the board during gameplay, but this ended up being outside of our scope with the amount of time we had for the project. Even without being able to implement this, we felt that we learned a great amount from this project and that the project was still a huge success based on the amount of work we put into it and the reliability of our resource detection by the end of the project.
