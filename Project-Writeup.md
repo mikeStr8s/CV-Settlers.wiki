@@ -51,37 +51,6 @@ With several failed attempts in the books, we decide to move on to our next poss
 With a proof of concept on contour detection working successfully, we decided to move forward with this method and try it out on the board.
 
 ## Final Implementation
-### Functional
-Packages Needed:
-Numpy
-openCV
-Matpltlib
-
-Script on running:
-???
-
-Writeup:
-Techniques Explored:
-Markerless Tracking (https://docs.opencv.org/2.4/doc/tutorials/features2d/feature_homography/feature_homography.html#feature-homography)
-Canny Edge Detection (https://docs.opencv.org/2.4/modules/imgproc/doc/feature_detection.html#canny)
-Draw Contours (https://docs.opencv.org/2.4/modules/imgproc/doc/structural_analysis_and_shape_descriptors.html#findcontours)
-
-Parameters Tested:
-???
-
-Results of Explorations:
-???
-
-Difficulties Encountered:
-Camera Resolution
-Excessive Light
-Meeting Times?
-Lack of Knowledge of OpenCV
-
-ReadMe:
-Done
-
-Final Implementation
 
 To begin, the program requires the board to be setup in a specific way. For the best outcome everything should be done on top of a dark, matte surface, preferably entirely black (We used black felt). The resource tiles require a small gap between them, a minimum of about 2 millimeters. There must be an even amount of light shining on each of the tiles, to remove variance in hue due to shadows, and the light must be soft to avoid any glare coming off the tile. The camera’s field of view should contain only the tiles and the matte background. With the ideal setup it will look like the following: ![Picture of Board Without Settlements](https://raw.githubusercontent.com/mikeStr8s/CV-Settlers/master/Board_no_settlements.jpg)
 The program starts by identifying the resource tiles based on their high contrast to the background. The video stream is converted to grayscale and then a binary threshold is created from that grayscale video(include side by side of color, gray, and threshold). This is done using OpenCV’s “cvtColor”, “threshold”, and “findContours” functions.
