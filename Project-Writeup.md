@@ -43,7 +43,12 @@ After our failed attempt at using Hough circles, we decided to give markerless t
 
 ![Sheep in mountains](https://github.com/mikeStr8s/CV-Settlers/blob/master/writeup_images/sheepinmountain.png?raw=true)
 
-### Finding Contours
+### Contour Detection
+With several failed attempts in the books, we decide to move on to our next possible solution. Next up on our list was to use OpenCV's `findContours()` method. This method is used to find "a curve joining all the continuous points (along the boundary)" according to OpenCV's documentation. While we weren't necessarily looking for curves, we found that we were able to find contours on straight lines using a simple test square, shown below.
+
+![Contours](https://github.com/mikeStr8s/CV-Settlers/blob/master/writeup_images/contour.png?raw=true)
+
+With a proof of concept on contour detection working successfully, we decided to move forward with this method and try it out on the board.
 
 ## Final Implementation
 ### Functional
