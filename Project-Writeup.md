@@ -43,7 +43,7 @@ After our failed attempt at using Hough circles, we decided to give markerless t
 
 ![Sheep in mountains](https://github.com/mikeStr8s/CV-Settlers/blob/master/writeup_images/sheepinmountain.png?raw=true)
 
-
+### Finding Contours
 
 ## Final Implementation
 ### Functional
