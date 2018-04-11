@@ -7,7 +7,7 @@ This project is a computer vision solution for detecting the game state of a phy
 * Game - Settlers of Catan board game
 * Background - black felt
 #### Software
-* Language - Python 3.4
+* Language - Python 3.6
 * Libraries - OpenCV, NumPy
 
 ## Development Process
