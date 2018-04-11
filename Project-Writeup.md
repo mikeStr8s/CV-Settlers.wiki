@@ -31,14 +31,18 @@ After we had exhausted ideas for this initial attempt at canny edge detection, w
 We decided there might be a way to exploit this. Our idea was that if we could find the center of the circle, we would know where the center of the hexagonal tiles was. We would then use these centers as the centroids to run a k-means clustering algorithm to cluster together the colors, which we would then classify as certain resources based on their colors. We got the idea to use k-means from [a similar project](https://www.ece.cmu.edu/~ece549/spring16/team08/website/) done by a capstone group at Carnegie Mellon University.
 
 We decided to use OpenCV's `HoughCircles()` method, which implements a Hough Gradient Algorithm to detect circles. We found that we were a bit _too_ successful at detecting circles initially.
+
 ![Extra circle detection](https://github.com/mikeStr8s/CV-Settlers/blob/master/writeup_images/those_arent_circles.png?raw=true)
 
 We spent quite a bit of time tweaking the parameters for the `HoughCircles()` methods, especially the `min_radius`, `max_radius`, and `min_dist` parameters. We were able to use these parameters to fairly successfully filter out the noise in our video stream, but as we continued tweaking parameters, we were never able to get circle detection showing us consistent results. We ended up finding circles that didn't exist, and for some reason we were never quite able to detect the circle on the sheep resource tile in the image below.
+
 ![Inaccurate edge detection](https://github.com/mikeStr8s/CV-Settlers/blob/master/writeup_images/inaccurate_circles.jpg?raw=true)
 
 ### Markerless Tracking
 After our failed attempt at using Hough circles, we decided to give markerless tracking a try. This was something that Michael had looked into during initial research for the project, so we had kept it in the back of our mind even while working on other ideas first. Our hope here was that we could give the algorithm images of each type of resource and that it would find similarities between those images (for example, it would find the sheep on the example tile and then find sheep on the board that it was reading) which would allow us to determine which tiles are which. We ended up abandoning this strategy fairly quickly because we found that markerless tracking picked up very fine details, so it ended up finding "matching" areas on noise in the images, like finding sheep in the mountains in the image below. We attempted to force the markerless tracking algorithm to recognize larger details, but we didn't find any tutorials or documentation suggesting this was possible, so we decided to keep looking into other options, rather than sinking more time into this with no direction.
+
 ![Sheep in mountains](https://github.com/mikeStr8s/CV-Settlers/blob/master/writeup_images/sheepinmountain.png?raw=true)
+
 
 
 ## Final Implementation
