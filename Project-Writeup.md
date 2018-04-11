@@ -52,6 +52,40 @@ With a proof of concept on contour detection working successfully, we decided to
 
 ## Final Implementation
 ### Functional
+Packages Needed:
+Numpy
+openCV
+Matpltlib
 
+Script on running:
+???
 
-### Technical
+Writeup:
+Techniques Explored:
+Markerless Tracking (https://docs.opencv.org/2.4/doc/tutorials/features2d/feature_homography/feature_homography.html#feature-homography)
+Canny Edge Detection (https://docs.opencv.org/2.4/modules/imgproc/doc/feature_detection.html#canny)
+Draw Contours (https://docs.opencv.org/2.4/modules/imgproc/doc/structural_analysis_and_shape_descriptors.html#findcontours)
+
+Parameters Tested:
+???
+
+Results of Explorations:
+???
+
+Difficulties Encountered:
+Camera Resolution
+Excessive Light
+Meeting Times?
+Lack of Knowledge of OpenCV
+
+ReadMe:
+Done
+
+Final Implementation
+To begin, the program requires the board to be setup in a specific way. For the best outcome everything should be done on top of a dark, matte surface, preferably entirely black (We used black felt). The resource tiles require a small gap between them, a minimum of about 2 millimeters. There must be an even amount of light shining on each of the tiles, to remove variance in hue due to shadows, and the light must be soft to avoid any glare coming off the tile. The camera’s field of view should contain only the tiles and the matte background. With the ideal setup it will look like the following: ![Picture of Board Without Settlements](https://raw.githubusercontent.com/mikeStr8s/CV-Settlers/master/Board_no_settlements.jpg).
+The program starts by identifying the resource tiles based on their high contrast to the background. The video stream is converted to grayscale and then a binary threshold is created from that grayscale video(include side by side of color, gray, and threshold). This is done using OpenCV’s “cvtColor”, “threshold”, and “findContours” functions.
+Once the contours have been found the program finds the mean rgb values from the areas inside the tile contours. All of the averages are compared to a list of known colors to find the minimum euclidean distance. Once the minimum distance is found, the tile is then associated with a resource belonging to the closest known color.
+When the game tiles have been found and associated with a resource, the players may now place the settlements on the board. The settlements have been placed on small, distinctly shaped marker tiles, in order to allow us to find them more easily. The new settlement tokens look like this: ![Picture of Settlement](https://raw.githubusercontent.com/mikeStr8s/CV-Settlers/master/Settlement.jpg). 
+Once the settlements are placed at the intersection of three resource tiles the board state will look like this: ![Picture of Board Without Settlements](https://raw.githubusercontent.com/mikeStr8s/CV-Settlers/master/Board_with_settlements.jpg).
+The program uses the same contour detection algorithm we used to find the resource tiles only with a threshold made from a identifying a range of blue in the HSV colorspace. To find the color of the settlements we use the same process we did on the resource tiles (find the average coloring, calculating the minimum euclidean distance, associating known colors with these calculated values) and associate each settlement token with a player color.
+
