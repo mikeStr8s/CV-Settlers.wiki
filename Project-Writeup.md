@@ -8,7 +8,7 @@ This project is a computer vision solution for detecting the game state of a phy
 * Background - black felt
 #### Software
 * Language - Python 3.4
-* Library - OpenCV
+* Libraries - OpenCV, NumPy
 
 ## Development Process
 ### Setup
