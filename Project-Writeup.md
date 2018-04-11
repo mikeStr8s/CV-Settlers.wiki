@@ -18,9 +18,16 @@ During the project, we realized the need for standardized lighting. Because we d
 
 The final notable part of our set up was the board itself. We found that edge detection did not quite work when the tiles were set up normally within the standard borders. They were just slightly too close and, since each tile has the same color, OpenCV's edge detection was unable to find the edges of the tiles. To work around this, we simply set up the board without the border and added a small amount of space between each tile so the algorithm can easily detect the edges.
 
-![SetUp](https://github.com/mikeStr8s/CV-Settlers/blob/master/writeup_images/catan_setup.JPG?raw=true)
+![Setup](https://github.com/mikeStr8s/CV-Settlers/blob/master/writeup_images/catan_setup.JPG?raw=true)
 
-### 
+### Canny Edge Detection
+
+### Hough Circles
+After we had exhausted ideas for this initial attempt at canny edge detection, we decided to take a different tactic. During our edge detection experiments, we noticed that the numbered tiles sitting in the center of the resource tiles were very well-defined, as seen in the figure below. 
+
+![Canny edge detection on numbered tiles](https://github.com/mikeStr8s/CV-Settlers/blob/master/writeup_images/circle_canny_edge.png?raw=true)
+
+We decided there might be a way to exploit this. Our idea was that if we could find the center of the circle, we would know where the center of the hexagonal tiles was. We would then use these centers as the centroids to run a k-means clustering algorithm to cluster together the colors, which we would then classify as certain resources based on their colors. We got the idea to use k-means from [a similar project](https://www.ece.cmu.edu/~ece549/spring16/team08/website/) done by a capstone group at Carnegie Mellon University.
 
 ## Final Implementation
 ### Functional
